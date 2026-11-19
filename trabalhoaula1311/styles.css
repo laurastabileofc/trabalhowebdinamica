@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Valley+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+
+
+:root {
+    /* 1. PALETA BASE */
+    --void-purple: #100D1C;
+    --deep-indigo: #241C3A;
+    --royal-purple: #71539D;
+    --soft-lavender: #A995D0;
+    --pale-lavender: #d0c9db;
+    --muted-slate: #454056;
+
+    /* 2. DERIVADAS */
+    --sidebar-gradient: linear-gradient(
+        190deg,
+        #1f1638 0%,
+        #1914280a 100%
+    );
+
+    --accent-soft: rgba(113, 83, 157, 0.18);
+    --border-subtle: rgba(169, 149, 208, 0.13);
+    --border-strong: rgba(169, 149, 208, 0.40);
+
+    --active-glow: 0 3px 12px rgba(113, 83, 157, 0.24);
+    --modal-backdrop: rgba(10, 7, 20, 0.84);
+
+    /* 3. TOKENS SEMÂNTICOS - DARK MODE */
+
+    --bg-page: var(--void-purple);
+    --bg-sidebar: var(--sidebar-gradient);
+
+    --bg-surface: #1D182C;
+    --bg-surface-hover: #2C2540;
+    --bg-surface-elevated: #272039;
+
+    --primary: var(--royal-purple);
+    --primary-hover: #8B70B5;
+    --highlight: var(--soft-lavender);
+
+    --text-main: var(--pale-lavender);
+    --text-muted: #A69ABF;
+    --text-disabled: #706780;
+
+    --border-color: var(--border-subtle);
+    --border-active: var(--border-strong);
+}
+
+/* 4. LIGHT MODE */
+
+body.light-mode {
+    --bg-page: #F5F2F9;
+
+    --bg-sidebar: linear-gradient(
+        180deg,
+        #e9daffd6 0%,
+        #ebe2f6b2 100%
+    );
+
+    --bg-surface: #FFFFFF;
+    --bg-surface-hover: #F0ECF6;
+    --bg-surface-elevated: #EAE4F2;
+
+    --primary: #71539D;
+    --primary-hover: #5C417F;
+    --highlight: #76599F;
+
+    --text-main: #271a4b;
+    --text-muted: #70608c;
+    --text-disabled: #92889F;
+
+    --border-color: rgba(36, 28, 58, 0.11);
+    --border-active: rgba(113, 83, 157, 0.40);
+
+    --accent-soft: rgba(113, 83, 157, 0.10);
+    --active-glow: 0 3px 12px rgba(113, 83, 157, 0.13);
+
+    --modal-backdrop: rgba(25, 20, 40, 0.45);
+}
+
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-page);
+    width: 100dvw;
+    height: 100dvh;
+}
+
+aside {
+    background: var(--bg-sidebar);
+    width: 70px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+aside .material-symbols-outlined{
+    font-size: 40px;
+}
+
+.btn-aside{
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-weight: 300;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-aside.active{
+    color: var(--text-main);
+}
+
+.theme-btn{
+    margin-top: auto;
+}
