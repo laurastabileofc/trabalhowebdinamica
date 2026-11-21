@@ -44,6 +44,7 @@ let todos_posts = [];
 let todos_comments = [];
 
 const btn_posts = document.getElementById('btn-posts')
+const btn_comments = document.getElementById('btn-comments')
 const btn_users = document.getElementById('btn-users')
 const btn_theme = document.getElementById('btn-theme')
 const themeIcon = document.getElementById('theme-icon')
@@ -66,12 +67,22 @@ function configurarNavegacao(){
         abaAtual = 'posts'
         btn_posts.classList.add('active');
         btn_users.classList.remove('active')
+        btn_comments.classList.remove('active')
         render()
     })
 
     btn_users.addEventListener('click', () => {
         abaAtual = 'users';
         btn_users.classList.add('active')
+        btn_posts.classList.remove('active')
+        btn_comments.classList.remove('active')
+        render()
+    })
+
+    btn_comments.addEventListener('click', () => {
+        abaAtual = 'comments';
+        btn_comments.classList.add('active')
+        btn_users.classList.remove('active')
         btn_posts.classList.remove('active')
         render()
     })
@@ -176,9 +187,8 @@ function render() {
             const p_body = document.createElement('p')
             p_body.classList.add("card-text")
 
-            const limite = 120; // quantidade máxima de caracteres
-            if (post.body.length > limite) {
-                p_body.textContent = post.body.slice(0, limite) + "...";
+            if (post.body.length > 120) {
+                p_body.textContent = post.body.slice(0, 120) + "...";
             } else {
                 p_body.textContent = post.body;
             }
@@ -264,6 +274,8 @@ function render() {
                 abaAtual = 'posts';
                 btn_posts.classList.add('active');
                 btn_users.classList.remove('active');
+                btn_comments.classList.remove('active');
+
 
                 // 3. Renderiza a tela já aplicando o filtro
                 render();
@@ -278,7 +290,81 @@ function render() {
         contador.textContent = `${users_filtrados.length} users carregados`
   
     }
-    
+
+
+    if(abaAtual === 'comments'){
+
+        const comments_filtrados = todos_comments
+            .map(comment => {
+
+                const post_comment = todos_posts.filter(post => post.id === comment.postId)[0];
+
+                return{
+                    ...comment,
+                    post: post_comment
+                };
+            })
+
+            .filter(comment => {
+                return(
+                    comment.name.toLowerCase().includes(texto_busca) ||
+                    comment.email.toLowerCase().includes(texto_busca) ||
+                    String(comment.id).includes(texto_busca) 
+                )
+            })
+          
+        comments_filtrados.forEach( comment => {
+            const card = document.createElement('div')
+            card.classList.add("card")
+
+            const h4 = document.createElement('h4');
+            h4.classList.add('card-title');
+            h4.textContent = comment.name
+
+            const p_email = document.createElement('p');
+            p_email.classList.add('card-subtitle');
+            p_email.textContent = comment.email
+
+            const p_body = document.createElement('p');
+            p_body.classList.add('card-text');
+
+            if (comment.body.length > 150){
+                p_body.textContent = comment.body.slice(0, 170) + "..."
+            }else{
+                p_body.textContent = comment.body
+            }
+
+            const link_post = document.createElement('a');
+            link_post.href = '#';
+            link_post.classList.add('card-footer-link');
+            adicionarComIcone(link_post, 'article', `Ver Post`);
+
+
+            link_post.addEventListener('click', (evento) => {
+                evento.preventDefault(); 
+
+                if (comment.post){
+                    input_search.value = comment.post.title;
+                }
+
+                abaAtual = 'posts';
+                btn_posts.classList.add('active');
+                btn_users.classList.remove('active');
+                btn_comments.classList.remove('active');
+
+                render();
+            });
+
+            card.append(h4, p_email, p_body, link_post);
+
+            grid_container.appendChild(card)
+
+        })
+
+        contador.textContent = `${comments_filtrados.length} comentarios carregados`
+  
+    }
+
 }
 
 
@@ -289,9 +375,6 @@ async function iniciar() {
     todos_posts = await getData('posts')
     todos_comments = await getData('comments')
     
-
-    // console.log(users, posts, comments)
-
     configurarNavegacao()
 
     render()
