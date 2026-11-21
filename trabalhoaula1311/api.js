@@ -68,14 +68,16 @@ function configurarNavegacao(){
         btn_posts.classList.add('active');
         btn_users.classList.remove('active')
         btn_comments.classList.remove('active')
+        input_search.value = ''
         render()
     })
-
+    
     btn_users.addEventListener('click', () => {
         abaAtual = 'users';
         btn_users.classList.add('active')
         btn_posts.classList.remove('active')
         btn_comments.classList.remove('active')
+        input_search.value = ''
         render()
     })
 
@@ -84,6 +86,7 @@ function configurarNavegacao(){
         btn_comments.classList.add('active')
         btn_users.classList.remove('active')
         btn_posts.classList.remove('active')
+        input_search.value = ''
         render()
     })
 
@@ -183,6 +186,19 @@ function render() {
             const p_autor = document.createElement('p')
             p_autor.classList.add("card-subtitle")
             p_autor.textContent = post.username_autor + " | " + post.email_autor
+
+            p_autor.addEventListener('click', (evento) => {
+                evento.preventDefault()
+
+                input_search.value = post.email_autor
+
+                abaAtual = 'users'
+                btn_users.classList.add('active')
+                btn_posts.classList.remove('active')
+                btn_comments.classList.remove('active')
+
+                render()
+            })
             
             const p_body = document.createElement('p')
             p_body.classList.add("card-text")
@@ -196,6 +212,21 @@ function render() {
             const comentarios = document.createElement('a')
             comentarios.href = "#"
             comentarios.textContent = post.total_comments + " Comentarios"
+
+            comentarios.addEventListener('click', (evento) =>{
+                evento.preventDefault()
+
+                if (post.total_comments > 0){
+                    input_search.value = post.id
+                }
+
+                abaAtual = 'comments'
+                btn_comments.classList.add('active')
+                btn_posts.classList.remove('active')
+                btn_users.classList.remove('active')
+
+                render()
+            })
 
             card.append(h4, p_autor, p_body, comentarios)
 
@@ -309,7 +340,7 @@ function render() {
                 return(
                     comment.name.toLowerCase().includes(texto_busca) ||
                     comment.email.toLowerCase().includes(texto_busca) ||
-                    String(comment.id).includes(texto_busca) 
+                    String(comment.post.id).includes(texto_busca) 
                 )
             })
           
