@@ -261,3 +261,28 @@ nav .search-container input::placeholder{
 .card a:hover {
     color: #0a58ca;
 }
+
+/* Alinha o ícone perfeitamente ao lado do texto */
+.card h4,
+.card p,
+.card a {
+    display: flex;
+    align-items: center;
+    gap: 6px; /* espaço entre o ícone e o texto */
+}
+
+/* Ajusta o tamanho do ícone para acompanhar a fonte */
+.card .material-icons {
+    font-size: 1.1rem;
+}
+
+/* Garante que o link do website fique junto aos textos e só o último link vá para o fundo */
+.card a {
+    /* margin-top: 0; */
+    margin-bottom: 0.5rem;
+}
+
+.card a.card-footer-link {
+    margin-top: auto;
+    margin-bottom: 0;
+}

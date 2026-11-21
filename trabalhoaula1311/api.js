@@ -52,6 +52,15 @@ const grid_container = document.getElementById('grid-container')
 const input_search = document.getElementById('input-search')
 const contador = document.getElementById('contador')
 
+
+function adicionarComIcone(elemento, nomeIcone, texto) {
+    const span = document.createElement('span');
+    span.classList.add('material-symbols-outlined'); 
+    span.textContent = nomeIcone;
+
+    elemento.append(span, ' ' + texto);
+}
+
 function configurarNavegacao(){
     btn_posts.addEventListener('click', () => {
         abaAtual = 'posts'
@@ -138,15 +147,16 @@ function render() {
 
                 return{
                     ...post,
-                    nome_autor: autor ? autor.name : 'Desconhecido',
-                    // email_autor: autor ? autor.email : '',
+                    email_autor: autor ? autor.email : 'Desconhecido',
+                    username_autor: autor ? autor.username : '',
                     total_comments: total_comments
                 };
             })
 
             .filter(post => {
                 return(
-                    post.nome_autor.toLowerCase().includes(texto_busca) ||
+                    post.email_autor.toLowerCase().includes(texto_busca) ||
+                    post.username_autor.toLowerCase().includes(texto_busca) ||
                     post.title.toLowerCase().includes(texto_busca) 
                 )
             })
@@ -161,7 +171,7 @@ function render() {
             
             const p_autor = document.createElement('p')
             p_autor.classList.add("card-subtitle")
-            p_autor.textContent = post.nome_autor
+            p_autor.textContent = post.username_autor + " | " + post.email_autor
             
             const p_body = document.createElement('p')
             p_body.classList.add("card-text")
@@ -177,20 +187,98 @@ function render() {
             comentarios.href = "#"
             comentarios.textContent = post.total_comments + " Comentarios"
 
-            card.append(h4)
-            card.append(p_autor)
-            card.append(p_body)
-            card.append(comentarios)
+            card.append(h4, p_autor, p_body, comentarios)
 
             grid_container.appendChild(card)
 
         })
 
-
         contador.textContent = `${posts_filtrados.length} posts carregados`
 
-        
     }
+
+
+    if(abaAtual === 'users'){
+
+        const users_filtrados = todos_users
+            .map(user => {
+
+                const user_post = todos_posts.filter(post => post.userId === user.id);
+
+                const total_posts = user_post.reduce((acc) => acc + 1, 0);
+
+                return{
+                    ...user,
+                    
+                    total_posts: total_posts
+                };
+            })
+
+            .filter(user => {
+                return(
+                    user.name.toLowerCase().includes(texto_busca) ||
+                    user.email.toLowerCase().includes(texto_busca) ||
+                    String(user.id).includes(texto_busca) ||
+                    user.username.toLowerCase().includes(texto_busca) 
+                )
+            })
+          
+        users_filtrados.forEach( user => {
+            const card = document.createElement('div')
+            card.classList.add("card")
+
+            const h4 = document.createElement('h4');
+            h4.classList.add('card-title');
+            h4.textContent = user.username
+
+            const p_email = document.createElement('p');
+            p_email.classList.add('card-text');
+            adicionarComIcone(p_email, 'mail', user.email);
+
+            const p_cidade = document.createElement('p');
+            p_cidade.classList.add('card-text');
+            adicionarComIcone(p_cidade, 'location_on', user.address.city);
+
+            const p_telefone = document.createElement('p');
+            p_telefone.classList.add('card-text');
+            adicionarComIcone(p_telefone, 'phone', user.phone);
+
+            const link_site = document.createElement('a');
+            link_site.href = `https://${user.website}`;
+            link_site.target = '_blank';
+            adicionarComIcone(link_site, 'language', user.website);
+
+            const link_posts = document.createElement('a');
+            link_posts.href = '#';
+            link_posts.classList.add('card-footer-link');
+            adicionarComIcone(link_posts, 'article', `${user.total_posts} posts publicados`);
+
+
+            link_posts.addEventListener('click', (evento) => {
+                evento.preventDefault(); // Evita que o href="#" jogue a página para o topo
+
+                // 1. Preenche a barra de busca com o nome do usuário clicado
+                input_search.value = user.username;
+
+                // 2. Troca para a aba de posts
+                abaAtual = 'posts';
+                btn_posts.classList.add('active');
+                btn_users.classList.remove('active');
+
+                // 3. Renderiza a tela já aplicando o filtro
+                render();
+            });
+
+            card.append(h4, p_email, p_cidade, p_telefone, link_site, link_posts);
+
+            grid_container.appendChild(card)
+
+        })
+
+        contador.textContent = `${users_filtrados.length} users carregados`
+  
+    }
+    
 }
 
 
