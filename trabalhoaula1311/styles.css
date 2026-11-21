@@ -181,8 +181,8 @@ nav .search-container input::placeholder{
 
 .grid-container{
     display: grid;
-    grid-template-columns: repeat(auto-fill, 200px);
-    grid-auto-rows: 200px;
+    grid-template-columns: repeat(auto-fill, 380px);
+    grid-auto-rows: 240px;
     gap: 20px;
     padding: 10px 30px 80px 30px;
     justify-content: start;
@@ -201,4 +201,63 @@ nav .search-container input::placeholder{
     font-size: 18px;
     font-weight: 500;
     z-index: 1000;
+}
+
+.card {
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.175);
+    border-radius: 10px;
+    padding: 1rem;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    box-sizing: border-box;
+    max-width: 380px;
+
+    /* 1. Transforma o card em coluna flexível */
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Garante que todos os cards da linha tenham a mesma altura */
+}
+
+.card-title {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #212529;
+}
+
+.card-subtitle {
+    margin-top: -0.25rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #6c757d;
+}
+
+.card-text {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #212529;
+}
+
+.card-title::first-letter,
+.card-text::first-letter {
+    text-transform: uppercase;
+}
+
+.card a {
+    color: #0d6efd;
+    text-decoration: underline;
+    font-size: 0.95rem;
+
+    /* 2. Empurra o link sempre para o fundo do card */
+    margin-top: auto; 
+    align-self: flex-start; /* Evita que a área clicável do link ocupe a largura inteira */
+}
+
+.card a:hover {
+    color: #0a58ca;
 }

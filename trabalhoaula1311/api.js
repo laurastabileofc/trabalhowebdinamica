@@ -71,7 +71,7 @@ function configurarNavegacao(){
     const temaSalvo = localStorage.getItem('tema')
     // verifica em qual tema o usuario tinha deixado
 
-    if (temaSalvo ==- 'light'){
+    if (temaSalvo == 'light'){
         document.body.classList.add('light-mode');
         themeIcon.textContent = 'dark-mode';
     }
@@ -90,6 +90,10 @@ function configurarNavegacao(){
             localStorage.setItem('tema', 'dark')
         }
     })
+
+    input_search.addEventListener('input', () => {
+        render();
+    });
 }
 
 async function getData(endpoint) {
@@ -126,7 +130,7 @@ function render() {
 
         const posts_filtrados = todos_posts
             .map(post => {
-                const autor_post = todos_users.filter(user => user.id === post.userId)[0];
+                const autor = todos_users.filter(user => user.id === post.userId)[0];
 
                 const comments_post = todos_comments.filter(comment => comment.postId === post.id);
 
@@ -135,7 +139,7 @@ function render() {
                 return{
                     ...post,
                     nome_autor: autor ? autor.name : 'Desconhecido',
-                    email_autor: autor ? autor.email : '',
+                    // email_autor: autor ? autor.email : '',
                     total_comments: total_comments
                 };
             })
@@ -143,10 +147,45 @@ function render() {
             .filter(post => {
                 return(
                     post.nome_autor.toLowerCase().includes(texto_busca) ||
-                    post.email_autor.toLowerCase().includes(texto_busca) ||
-                    String(post.id).includes(texto_busca)
+                    post.title.toLowerCase().includes(texto_busca) 
                 )
             })
+          
+        posts_filtrados.forEach( post => {
+            const card = document.createElement('div')
+            card.classList.add("card")
+
+            const h4 = document.createElement('h4')
+            h4.classList.add("card-title")
+            h4.textContent = post.title
+            
+            const p_autor = document.createElement('p')
+            p_autor.classList.add("card-subtitle")
+            p_autor.textContent = post.nome_autor
+            
+            const p_body = document.createElement('p')
+            p_body.classList.add("card-text")
+
+            const limite = 120; // quantidade máxima de caracteres
+            if (post.body.length > limite) {
+                p_body.textContent = post.body.slice(0, limite) + "...";
+            } else {
+                p_body.textContent = post.body;
+            }
+            
+            const comentarios = document.createElement('a')
+            comentarios.href = "#"
+            comentarios.textContent = post.total_comments + " Comentarios"
+
+            card.append(h4)
+            card.append(p_autor)
+            card.append(p_body)
+            card.append(comentarios)
+
+            grid_container.appendChild(card)
+
+        })
+
 
         contador.textContent = `${posts_filtrados.length} posts carregados`
 
@@ -158,12 +197,12 @@ function render() {
 
 async function iniciar() {
     // aqui define o endpoint do url
-    const todos_users = await getData('users')
-    const todos_posts = await getData('posts')
-    const todos_comments = await getData('comments')
+    todos_users = await getData('users')
+    todos_posts = await getData('posts')
+    todos_comments = await getData('comments')
     
 
-    console.log(users, posts, comments)
+    // console.log(users, posts, comments)
 
     configurarNavegacao()
 
