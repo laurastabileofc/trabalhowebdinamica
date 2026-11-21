@@ -39,11 +39,18 @@ const BASE_URL = 'https://jsonplaceholder.typicode.com';
 // mudei de URL para BASE_URL p nao termos que criar 3 funções diferentes para 'users', 'posts' e 'comments'. Desse jeito nós mudamos o fim dela (que na aula colocamos como /posts/1) diretamente em 1 unica função
 
 let abaAtual = 'posts';
+let todos_users = [];
+let todos_posts = [];
+let todos_comments = [];
+
 const btn_posts = document.getElementById('btn-posts')
 const btn_users = document.getElementById('btn-users')
-
 const btn_theme = document.getElementById('btn-theme')
 const themeIcon = document.getElementById('theme-icon')
+
+const grid_container = document.getElementById('grid-container')
+const input_search = document.getElementById('input-search')
+const contador = document.getElementById('contador')
 
 function configurarNavegacao(){
     btn_posts.addEventListener('click', () => {
@@ -111,21 +118,56 @@ async function getData(endpoint) {
 
 
 function render() {
-    // hora de criar os elementos e listar eles na página
-    console.log('x');
+    grid_container.innerHTML = '' 
+
+    const texto_busca = input_search.value.toLowerCase().trim();
+
+    if(abaAtual === 'posts'){
+
+        const posts_filtrados = todos_posts
+            .map(post => {
+                const autor_post = todos_users.filter(user => user.id === post.userId)[0];
+
+                const comments_post = todos_comments.filter(comment => comment.postId === post.id);
+
+                const total_comments = comments_post.reduce((acc) => acc + 1, 0);
+
+                return{
+                    ...post,
+                    nome_autor: autor ? autor.name : 'Desconhecido',
+                    email_autor: autor ? autor.email : '',
+                    total_comments: total_comments
+                };
+            })
+
+            .filter(post => {
+                return(
+                    post.nome_autor.toLowerCase().includes(texto_busca) ||
+                    post.email_autor.toLowerCase().includes(texto_busca) ||
+                    String(post.id).includes(texto_busca)
+                )
+            })
+
+        contador.textContent = `${posts_filtrados.length} posts carregados`
+
+        
+    }
 }
 
 
 
 async function iniciar() {
     // aqui define o endpoint do url
-    const users = await getData('users')
-    const posts = await getData('posts')
-    const comments = await getData('comments')
+    const todos_users = await getData('users')
+    const todos_posts = await getData('posts')
+    const todos_comments = await getData('comments')
+    
 
     console.log(users, posts, comments)
 
     configurarNavegacao()
+
+    render()
 }
 
 iniciar();

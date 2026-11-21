@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Valley+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant:ital,wght@0,300..700;1,300..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Valley+Sans:ital,wght@0,100..900;1,100..900&display=swap');
 
 
 
@@ -9,7 +10,7 @@
     --deep-indigo: #241C3A;
     --royal-purple: #71539D;
     --soft-lavender: #A995D0;
-    --pale-lavender: #d0c9db;
+    --pale-lavender: #efe8f9;
     --muted-slate: #454056;
 
     /* 2. DERIVADAS */
@@ -90,7 +91,7 @@ body.light-mode {
 
 body {
     display: flex;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Cormorant', sans-serif;
     background-color: var(--bg-page);
     width: 100dvw;
     height: 100dvh;
@@ -109,7 +110,7 @@ aside {
 }
 
 aside .material-symbols-outlined{
-    font-size: 40px;
+    font-size: 35px;
 }
 
 .btn-aside{
@@ -127,4 +128,77 @@ aside .material-symbols-outlined{
 
 .theme-btn{
     margin-top: auto;
+}
+
+.main-content{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+nav{
+    color: var(--text-main);
+    display: flex;
+    flex-direction: row;
+    margin: 20px 30px;
+    padding: 20px;
+    height: 10vh;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav .explorer-text{
+    color: var(--highlight);
+    font-style: italic;
+}
+
+nav .search-container{
+    display: flex;
+    align-items: center;
+    height: 100%;
+    gap: 5px;
+}
+
+nav .search-container input{
+    background: transparent;
+    background-color: var(--bg-surface-elevated);
+    border-radius: 15px;
+    border: none;
+    outline: none;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 500;
+    width: 100%;
+    padding: 3px 8px ;
+}
+
+nav .search-container input::placeholder{
+    color: var(--text-muted);
+    opacity: 0.75;
+}
+
+.grid-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 200px);
+    grid-auto-rows: 200px;
+    gap: 20px;
+    padding: 10px 30px 80px 30px;
+    justify-content: start;
+}
+
+.contador{
+    position: fixed;
+    bottom: 24px;
+    right: 30px;
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    border: 1px solid var(--border-active);
+    box-shadow: var(--active-glow);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 18px;
+    font-weight: 500;
+    z-index: 1000;
 }
