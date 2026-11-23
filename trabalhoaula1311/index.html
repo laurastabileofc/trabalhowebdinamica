@@ -13,13 +13,13 @@
 <body>
 
     <aside>
-        <button type="button" id="btn-users" class="btn-aside"><span
+        <button type="button" id="btn-users" class="btn-aside active"><span
                 class="material-symbols-outlined">group</span></button>
 
-        <button type="button" id="btn-posts" class="btn-aside active"><span
+        <button type="button" id="btn-posts" class="btn-aside"><span
                 class="material-symbols-outlined">stacked_email</span></button>
         
-        <button type="button" id="btn-comments" class="btn-aside active"><span
+        <button type="button" id="btn-comments" class="btn-aside"><span
                 class="material-symbols-outlined">forum</span></button>
 
         <button type="button" id="btn-theme" class="btn-aside theme-btn"><span id="theme-icon"
@@ -33,16 +33,32 @@
                 <h1>JSONPlaceholder <span class="explorer-text"> Explorer</span></h1>
             </div>
             <div class="search-container">
-                <span class="material-symbols-outlined">search</span>
+                <span class="material-symbols-outlined">search</span> 
                 <input type="search" id="input-search" placeholder="Nome, email ou ID...">
             </div>
         </nav>
+
+        <h2 id="page-title" class="page-title">Users</h2>
 
         <main id="grid-container" class="grid-container"></main>
         
     </div>
 
     <div id="contador" class="contador">Carregando...</div>
+
+    <div id="post-modal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span>Post</span>
+                <button class="btn-close-modal" type="button" id="btn-close-modal">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="modal-content" id="modal-content"></div>
+        </div>
+    </div>
+
+
 
 </body>
 

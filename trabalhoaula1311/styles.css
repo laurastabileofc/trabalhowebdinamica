@@ -95,6 +95,7 @@ body {
     background-color: var(--bg-page);
     width: 100dvw;
     height: 100dvh;
+    overflow: hidden;
 }
 
 aside {
@@ -107,6 +108,8 @@ aside {
     gap: 20px;
     padding-top: 30px;
     padding-bottom: 30px;
+    position: sticky;
+    top: 0;
 }
 
 aside .material-symbols-outlined{
@@ -135,6 +138,7 @@ aside .material-symbols-outlined{
     display: flex;
     flex-direction: column;
     min-width: 0;
+    overflow-y: auto;
 }
 
 nav{
@@ -167,11 +171,11 @@ nav .search-container input{
     border: none;
     outline: none;
     color: var(--text-main);
-    font-family: inherit;
-    font-size: 18px;
-    font-weight: 500;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    font-weight: 400;
     width: 100%;
-    padding: 3px 8px ;
+    padding: 6px 10px ;
 }
 
 nav .search-container input::placeholder{
@@ -204,18 +208,32 @@ nav .search-container input::placeholder{
 }
 
 .card {
-    background-color: #ffffff;
-    border: 1px solid #0000002d;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
     border-radius: 10px;
     padding: 1rem;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     box-sizing: border-box;
     max-width: 380px;
-
     /* 1. Transforma o card em coluna flexível */
     display: flex;
     flex-direction: column;
     height: 100%; 
+    cursor: pointer;
+}
+
+.user-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0.6rem;
+}
+
+.user-avatar{
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
 }
 
 .card-title {
@@ -224,7 +242,7 @@ nav .search-container input::placeholder{
     font-size: 1.25rem;
     font-weight: 500;
     line-height: 1.2;
-    color: #212529;
+    color: var(--text-main);
 }
 
 .card-subtitle {
@@ -232,15 +250,15 @@ nav .search-container input::placeholder{
     margin-bottom: 0.5rem;
     font-size: 0.9rem;
     font-weight: 500;
-    color: #6c757d;
+    color: var(--text-muted);
 }
 
 .card-text {
     margin-top: 0;
-    margin-bottom: 1rem;
+    margin-bottom: 0.45rem;
     font-size: 0.95rem;
     line-height: 1.5;
-    color: #212529;
+    color: var(--text-main);
 }
 
 /* deixa a primeira letra maiuscula */
@@ -250,7 +268,7 @@ nav .search-container input::placeholder{
 }
 
 .card a {
-    color: #0d6efd;
+    color: var(--highlight);
     text-decoration: underline;
     font-size: 0.95rem;
 
@@ -260,7 +278,7 @@ nav .search-container input::placeholder{
 }
 
 .card a:hover {
-    color: #0a58ca;
+    color: var(--primary-hover);
 }
 
 /* Alinha o ícone com texto */
@@ -272,7 +290,7 @@ nav .search-container input::placeholder{
     gap: 6px;
 }
 
-.card .material-icons {
+.card .material-symbols-outlined {
     font-size: 1.1rem;
 }
 
@@ -283,5 +301,182 @@ nav .search-container input::placeholder{
 
 .card a.card-footer-link {
     margin-top: auto;
-    margin-bottom: 0;
+    margin-bottom: 4px;
+}
+
+.hidden{
+    display: none !important;
+}
+
+.modal-backdrop{
+    position: fixed;
+    inset: 0;
+    background-color: var(--modal-backdrop);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000000000;
+}
+
+.modal-box{
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-active);
+    box-shadow: var(--active-glow);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 600px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.modal-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.btn-close-modal{
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    border-radius: 50%;
+    transition: 0.2s;
+}
+
+.btn-close-modal:hover {
+    background-color: var(--bg-surface-hover);
+    color: var(--text-main);
+}
+
+.modal-content{
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.thread-main-post{
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-active);
+}
+
+.thread-author-row{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.thread-author-info{
+    display: flex;
+    flex-direction: column;
+}
+
+.thread-author-name{
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.thread-author-handle{
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.thread-post-title{
+    color: var(--text-main);
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.thread-post-title::first-letter,
+.thread-post-body::first-letter,
+.thread-comment-body::first-letter {
+    text-transform: uppercase;
+}
+
+.thread-post-body{
+    color: var(--text-main);
+    font-size: 1rem;
+    line-height: 1.56;
+}
+
+.thread-comments-list{
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.thread-comment{
+    display: flex;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.thread-comment:last-child{
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.thread-comment-avatar{
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border-active);
+    flex-shrink: 0;
+}
+
+.thread-comment-content{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.thread-comment-email{
+    color: var(--highlight);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.thread-comment-title {
+    color: var(--text-main);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.thread-comment-body {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.page-title {
+    color: var(--text-main);
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0 30px 15px 30px;
+}
+
+.empty-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--text-muted);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.1rem;
+    padding: 40px 20px;
 }
