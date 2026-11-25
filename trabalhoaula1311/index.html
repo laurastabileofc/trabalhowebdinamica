@@ -6,47 +6,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Map, Filter, Reduce</title>
     <script src="api.js" defer></script>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="teste.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
 </head>
 
 <body>
 
+
     <aside>
-        <button type="button" id="btn-users" class="btn-aside active"><span
-                class="material-symbols-outlined">group</span></button>
+        <div class="title">
+            <h1>JSON<span class="explorer-text">Explorer</span></h1>
+        </div>
 
-        <button type="button" id="btn-posts" class="btn-aside"><span
-                class="material-symbols-outlined">stacked_email</span></button>
-        
-        <button type="button" id="btn-comments" class="btn-aside"><span
-                class="material-symbols-outlined">forum</span></button>
+        <nav class="aside-nav">
+            <button type="button" id="btn-posts" class="btn-aside active">
+                <span class="material-symbols-outlined">home</span>
+                <span>Posts</span>
+            </button>
 
-        <button type="button" id="btn-theme" class="btn-aside theme-btn"><span id="theme-icon"
-                class="material-symbols-outlined">light_mode</span></button>
-    </aside>
+            <button type="button" id="btn-users" class="btn-aside">
+                <span class="material-symbols-outlined">group</span>
+                <span>Usuários</span>
+            </button>
 
-
-    <div class="main-content">
-        <nav>
-            <div class="title">
-                <h1>JSONPlaceholder <span class="explorer-text"> Explorer</span></h1>
-            </div>
-            <div class="search-container">
-                <span class="material-symbols-outlined">search</span> 
-                <input type="search" id="input-search" placeholder="Nome, email ou ID...">
-            </div>
+            <button type="button" id="btn-comments" class="btn-aside">
+                <span class="material-symbols-outlined">chat_bubble_outline</span>
+                <span>Comentários</span>
+            </button>
         </nav>
 
-        <h2 id="page-title" class="page-title">Users</h2>
+        <button type="button" id="btn-theme" class="btn-aside theme-btn">
+            <span id="theme-icon" class="material-symbols-outlined">light_mode</span>
+            <span>Tema</span>
+        </button>
+    </aside>
 
-        <main id="grid-container" class="grid-container"></main>
-        
-    </div>
+    <div class="main-content">
+    <nav>
+        <div class="title">
+            <h1 id="page-title">Usuários</h1>
+            <div id="contador" class="contador">Carregando...</div>
+        </div>
+        <div class="search-container">
+            <span class="material-symbols-outlined">search</span>
+            <input type="search" id="input-search" placeholder="Nome, email ou ID...">
+        </div>
+    </nav>
 
-    <div id="contador" class="contador">Carregando...</div>
+    <main id="grid-container" class="grid-container"></main>
+</div>
 
-    <div id="post-modal" class="modal-backdrop hidden">
+    <!-- <div id="contador" class="contador">Carregando...</div> -->
+
+    <!-- <div id="post-modal" class="modal-backdrop hidden">
         <div class="modal-box">
             <div class="modal-header">
                 <span>Post</span>
@@ -56,7 +68,7 @@
             </div>
             <div class="modal-content" id="modal-content"></div>
         </div>
-    </div>
+    </div> -->
 
 
 

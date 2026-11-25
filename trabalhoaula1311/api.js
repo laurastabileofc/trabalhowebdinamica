@@ -375,6 +375,9 @@ function render() {
 
     if(abaAtual === 'users'){
 
+        grid_container.classList.add('users-mode');
+        grid_container.classList.remove('feed-mode');
+
         const users_filtrados = todos_users
             .map(user => {
 
@@ -397,65 +400,76 @@ function render() {
                 );
             });
         
-        users_filtrados.forEach( user => {
-            const card = document.createElement('div');
-            card.classList.add("card");
+        users_filtrados.forEach(user => {
+    const card = document.createElement('div');
+    card.classList.add('card');
 
-            const header = document.createElement('div');
-            header.classList.add('user-header');
+    // Banner superior com gradiente
+    const banner = document.createElement('div');
+    banner.classList.add('user-banner');
 
-            const img = document.createElement('img');
-            img.classList.add('user-avatar');
-            img.src = `https://api.dicebear.com/9.x/avataaars/svg?seed=${user.id}`;
-            img.alt = user.name;
+    // Cabeçalho com Avatar + Nome + @Username
+    const header = document.createElement('div');
+    header.classList.add('user-header');
 
-            const h4 = document.createElement('h4');
-            h4.classList.add('card-title');
-            h4.textContent = user.username;
+    // Avatar com a inicial do nome (ou <img> se preferir manter o Dicebear)
+    const avatar = document.createElement('div');
+    avatar.classList.add('user-avatar');
+    avatar.textContent = user.name.charAt(0).toUpperCase();
 
-            header.append(img, h4);
+    const h4 = document.createElement('h4');
+    h4.classList.add('card-title');
+    h4.textContent = user.name;
 
-            const p_email = document.createElement('p');
-            p_email.classList.add('card-text');
-            adicionarComIcone(p_email, 'mail', user.email);
+    const subtitle = document.createElement('p');
+    subtitle.classList.add('card-subtitle');
+    subtitle.textContent = `@${user.username}`;
 
-            const p_cidade = document.createElement('p');
-            p_cidade.classList.add('card-text');
-            adicionarComIcone(p_cidade, 'location_on', user.address.city);
+    header.append(avatar, h4, subtitle);
 
-            const p_telefone = document.createElement('p');
-            p_telefone.classList.add('card-text');
-            adicionarComIcone(p_telefone, 'phone', user.phone);
+    // Informações (Cidade, Email, Site)
+    const p_cidade = document.createElement('p');
+    p_cidade.classList.add('card-text');
+    p_cidade.textContent = user.address.city;
 
-            const link_site = document.createElement('a');
-            link_site.href = `https://${user.website}`;
-            link_site.target = '_blank';
-            adicionarComIcone(link_site, 'language', user.website);
+    const p_email = document.createElement('p');
+    p_email.classList.add('card-text');
+    p_email.textContent = user.email;
 
-            const link_posts = document.createElement('a');
-            link_posts.href = '#';
-            link_posts.classList.add('card-footer-link');
-            adicionarComIcone(link_posts, 'article', `${user.total_posts} posts publicados`);
+    const link_site = document.createElement('a');
+    link_site.classList.add('card-website');
+    link_site.href = `https://${user.website}`;
+    link_site.target = '_blank';
+    link_site.textContent = user.website;
 
+    // Botão do rodapé
+    const link_posts = document.createElement('a');
+    link_posts.href = '#';
+    link_posts.classList.add('card-footer-link');
+    link_posts.textContent = `${user.total_posts} posts publicados`;
 
-            link_posts.addEventListener('click', (evento) => {
-                evento.preventDefault(); 
+    link_posts.addEventListener('click', (evento) => {
+        evento.preventDefault();
 
-                input_search.value = user.username;
-                tituloAtual = `Posts de ${user.username}`;
+        input_search.value = user.username;
+        tituloAtual = `Posts de ${user.username}`;
 
-                abaAtual = 'posts';
-                atualizarAbasVisuais();
-                salvarHistorico();
+        abaAtual = 'posts';
+        atualizarAbasVisuais();
+        salvarHistorico();
 
-                render();
-            });
+        render();
+    });
 
-            card.append(header, p_email, p_cidade, p_telefone, link_site, link_posts);
+    card.append(banner, header, p_cidade, p_email, link_site, link_posts);
+    grid_container.appendChild(card);
+});
 
-            grid_container.appendChild(card);
+if (users_filtrados.length === 0) {
+    mostrarMensagemVazia('Nenhum usuário encontrado.');
+}
 
-        });
+contador.textContent = `${users_filtrados.length} usuários carregados`;
 
         if (users_filtrados.length === 0) {
             mostrarMensagemVazia('Nenhum usuário encontrado.');

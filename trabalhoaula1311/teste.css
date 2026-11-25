@@ -1,0 +1,429 @@
+:root {
+    /* 1. PALETA BASE */
+    --void-purple: #100D1C;
+    --deep-indigo: #241C3A;
+    --royal-purple: #71539D;
+    --soft-lavender: #A995D0;
+    --pale-lavender: #efe8f9;
+    --muted-slate: #454056;
+
+    /* 2. DERIVADAS */
+    --sidebar-gradient: linear-gradient(
+        190deg,
+        #1f1638 0%,
+        #100D1C 100%
+    );
+
+    --accent-soft: rgba(113, 83, 157, 0.18);
+    --border-subtle: rgba(169, 149, 208, 0.13);
+    --border-strong: rgba(169, 149, 208, 0.40);
+    --active-glow: 0 3px 12px rgba(113, 83, 157, 0.24);
+    --modal-backdrop: rgba(10, 7, 20, 0.84);
+
+    /* 3. TOKENS SEMÂNTICOS - DARK MODE */
+    --bg-page: var(--void-purple);
+    --bg-sidebar: var(--sidebar-gradient);
+
+    --bg-surface: #1D182C;
+    --bg-surface-hover: #2C2540;
+    --bg-surface-elevated: #272039;
+
+    --primary: var(--royal-purple);
+    --primary-hover: #8B70B5;
+    --highlight: #38bdf8;
+
+    --text-main: var(--pale-lavender);
+    --text-muted: #A69ABF;
+    --text-disabled: #706780;
+
+    --border-color: var(--border-subtle);
+    --border-active: var(--border-strong);
+}
+
+/* 4. LIGHT MODE */
+body.light-mode {
+    --bg-page: #F5F2F9;
+    --bg-sidebar: linear-gradient(
+        180deg,
+        #e9daffd6 0%,
+        #ebe2f6b2 100%
+    );
+
+    --bg-surface: #FFFFFF;
+    --bg-surface-hover: #F0ECF6;
+    --bg-surface-elevated: #EAE4F2;
+
+    --primary: #71539D;
+    --primary-hover: #5C417F;
+    --highlight: #0284c7;
+
+    --text-main: #271a4b;
+    --text-muted: #70608c;
+    --text-disabled: #92889F;
+
+    --border-color: rgba(36, 28, 58, 0.11);
+    --border-active: rgba(113, 83, 157, 0.40);
+
+    --accent-soft: rgba(113, 83, 157, 0.10);
+    --active-glow: 0 3px 12px rgba(113, 83, 157, 0.13);
+    --modal-backdrop: rgba(25, 20, 40, 0.45);
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-page);
+    /* Brilho sutil ciano/esverdeado no canto superior direito igual à imagem */
+    background-image: radial-gradient(
+        circle at 92% 8%,
+        rgba(20, 78, 86, 0.42) 0%,
+        rgba(16, 13, 28, 0) 48%
+    );
+    color: var(--text-main);
+    width: 100dvw;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+body.light-mode {
+    background-image: radial-gradient(
+        circle at 92% 8%,
+        rgba(56, 189, 248, 0.14) 0%,
+        rgba(245, 242, 249, 0) 48%
+    );
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/* ================= CABEÇALHO DA TELA (TITLE + BUSCA) ================= */
+.main-content nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 36px 40px 24px 40px;
+}
+
+.main-content nav .title {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.main-content nav .title h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+}
+
+.contador {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+/* ================= BARRA DE PESQUISA ================= */
+.main-content nav .search-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    padding: 12px 20px;
+    width: 100%;
+    max-width: 340px;
+    /* transicao de quando clica */
+    transition: border-color 0.2s, background-color 0.2s; 
+}
+.main-content nav .search-container:focus-within {
+    border-color: var(--border-active);
+    background-color: rgba(255, 255, 255, 0.09);
+}
+
+.main-content nav .search-container .material-symbols-outlined {
+    color: var(--text-muted);
+    font-size: 20px;
+}
+
+.main-content nav .search-container input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 400;
+    width: 100%;
+}
+
+.main-content nav .search-container input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.85;
+}
+
+body.light-mode nav .search-container {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+}
+
+/* ================= NOVO MENU LATERAL ================= */
+aside {
+    background: var(--bg-sidebar);
+    width: 240px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 20px;
+    border-right: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+aside .title h1 {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+    margin-bottom: 32px;
+    padding-left: 12px;
+}
+
+aside .explorer-text {
+    color: var(--highlight);
+}
+
+.aside-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+aside .material-symbols-outlined {
+    font-size: 24px;
+}
+
+.btn-aside {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+    width: 100%;
+    text-align: left;
+}
+
+.btn-aside:hover {
+    background-color: var(--bg-surface-hover);
+    color: var(--text-main);
+}
+
+.btn-aside.active {
+    background-color: var(--bg-surface-elevated);
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.theme-btn {
+    margin-top: auto;
+}
+
+
+/* ================= GRID DE USUÁRIOS ================= */
+.grid-container.users-mode {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 24px;
+    padding: 10px 40px 48px 40px;
+    align-items: stretch;
+}
+
+.grid-container.users-mode .card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 22px 0;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.grid-container.users-mode .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-active);
+    box-shadow: var(--active-glow);
+}
+
+/* ================= BANNER E SEQUÊNCIA DE CORES ================= */
+.grid-container.users-mode .card .user-banner {
+    height: 76px;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+/* Card 1: Roxo -> Azul Ciano */
+.grid-container.users-mode .card:nth-child(6n + 1) .user-banner,
+.grid-container.users-mode .card:nth-child(6n + 1) .user-avatar {
+    background: linear-gradient(90deg, #818cf8 0%, #38bdf8 100%);
+}
+
+/* Card 2: Rosa -> Lilás */
+.grid-container.users-mode .card:nth-child(6n + 2) .user-banner,
+.grid-container.users-mode .card:nth-child(6n + 2) .user-avatar {
+    background: linear-gradient(90deg, #f472b6 0%, #a78bfa 100%);
+}
+
+/* Card 3: Verde Menta -> Ciano */
+.grid-container.users-mode .card:nth-child(6n + 3) .user-banner,
+.grid-container.users-mode .card:nth-child(6n + 3) .user-avatar {
+    background: linear-gradient(90deg, #34d399 0%, #22d3ee 100%);
+}
+
+/* Card 4: Amarelo -> Laranja -> Rosa */
+.grid-container.users-mode .card:nth-child(6n + 4) .user-banner,
+.grid-container.users-mode .card:nth-child(6n + 4) .user-avatar {
+    background: linear-gradient(90deg, #fbbf24 0%, #f472b6 100%);
+}
+
+/* Card 5: Azul -> Roxo Suave */
+.grid-container.users-mode .card:nth-child(6n + 5) .user-banner,
+.grid-container.users-mode .card:nth-child(6n + 5) .user-avatar {
+    background: linear-gradient(90deg, #60a5fa 0%, #a78bfa 100%);
+}
+
+/* Card 6: Ciano -> Verde Esmeralda */
+.grid-container.users-mode .card:nth-child(6n + 6) .user-banner,
+.grid-container.users-mode .card:nth-child(6n + 6) .user-avatar {
+    background: linear-gradient(90deg, #22d3ee 0%, #34d399 100%);
+}
+
+/* ================= CABEÇALHO E AVATAR ================= */
+.grid-container.users-mode .card .user-header {
+    padding: 0 22px;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+}
+
+.grid-container.users-mode .card .user-avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 4px solid var(--bg-surface);
+    margin-top: -29px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #100D1C;
+    object-fit: cover;
+}
+
+.grid-container.users-mode .card .card-title {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.grid-container.users-mode .card .card-subtitle {
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+/* ================= TEXTOS E LINKS DO CARD ================= */
+.grid-container.users-mode .card .card-text {
+    padding: 0 22px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.grid-container.users-mode .card .card-website {
+    padding: 0 22px;
+    font-size: 0.88rem;
+    color: var(--highlight);
+    text-decoration: none;
+    margin-bottom: 20px;
+    align-self: flex-start;
+    transition: opacity 0.2s;
+}
+
+.grid-container.users-mode .card .card-website:hover {
+    text-decoration: underline;
+    opacity: 0.85;
+}
+
+/* ================= BOTÃO DO RODAPÉ ================= */
+.grid-container.users-mode .card .card-footer-link {
+    margin: auto 22px 0 22px;
+    padding: 10px 16px;
+    background-color: var(--bg-surface-elevated);
+    color: var(--text-main);
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.grid-container.users-mode .card .card-footer-link:hover {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+/* ================= MENSAGEM VAZIA (0 USUÁRIOS) ================= */
+.grid-container.users-mode .empty-state {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 64px 20px;
+    background-color: var(--bg-surface);
+    border: 1px dashed var(--border-color);
+    border-radius: 16px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.grid-container.users-mode .empty-state .material-symbols-outlined {
+    font-size: 48px;
+    color: var(--highlight);
+    opacity: 0.8;
+}
+
+.grid-container.users-mode .empty-state p {
+    font-size: 1rem;
+    font-weight: 500;
+}
