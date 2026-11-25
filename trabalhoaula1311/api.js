@@ -36,10 +36,9 @@ consumir apis, users tem q ter listagem de usuarios, fetch p user p comments e p
 
 
 const BASE_URL = 'https://jsonplaceholder.typicode.com';
-// mudei de URL para BASE_URL p nao termos que criar 3 funções diferentes para 'users', 'posts' e 'comments'. Desse jeito nós mudamos o fim dela (que na aula colocamos como /posts/1) diretamente em 1 unica função
 
 let abaAtual = 'users';
-let tituloAtual = 'Users';
+let tituloAtual = 'Usuários';
 let todos_users = [];
 let todos_posts = [];
 let todos_comments = [];
@@ -55,17 +54,23 @@ const grid_container = document.getElementById('grid-container');
 const input_search = document.getElementById('input-search');
 const contador = document.getElementById('contador');
 
-const post_modal = document.getElementById('post-modal');
-const modal_content = document.getElementById('modal-content');
-const btn_close_modal = document.getElementById('btn-close-modal');
-
 
 function adicionarComIcone(elemento, nomeIcone, texto) {
     const span = document.createElement('span');
-    span.classList.add('material-symbols-outlined'); 
+    span.classList.add('material-symbols-outlined');
     span.textContent = nomeIcone;
 
     elemento.append(span, ' ' + texto);
+}
+
+function getAutorComentario(comment) {
+    if (todos_users.length === 0) return null;
+    const indice = (comment.id - 1) % todos_users.length;
+    return todos_users[indice];
+}
+
+function getClasseCor(id) {
+    return `avatar-color-${(id - 1) % 10}`;
 }
 
 function mostrarMensagemVazia(mensagem) {
@@ -85,11 +90,33 @@ function salvarHistorico() {
     history.pushState({
         aba: abaAtual,
         busca: input_search.value,
-        titulo: tituloAtual
+        titulo: tituloAtual,
+        userId: usuarioSelecionadoId,
+        postId: postSelecionadoId,
+        abaPerfil: abaPerfilAtual
     }, '');
 }
 
-function configurarNavegacao(){
+function abrirPerfilUsuario(userId){
+    usuarioSelecionadoId = userId;
+    abaPerfilAtual = 'posts'
+    abaAtual = 'user-detail'
+    tituloAtual = 'Perfil'
+    atualizarAbasVisuais()
+    salvarHistorico()
+    render()
+}
+
+function abrirThreadPost(postId){
+    postSelecionadoId = postId
+    abaAtual = 'post-detail'
+    tituloAtual = 'Thread'
+    atualizarAbasVisuais()
+    salvarHistorico()
+    render()
+}
+
+function configurarNavegacao() {
     btn_posts.addEventListener('click', () => {
         abaAtual = 'posts';
         tituloAtual = 'Posts';
@@ -98,10 +125,10 @@ function configurarNavegacao(){
         salvarHistorico();
         render();
     });
-    
+
     btn_users.addEventListener('click', () => {
         abaAtual = 'users';
-        tituloAtual = 'Users';
+        tituloAtual = 'Usuários';
         atualizarAbasVisuais();
         input_search.value = '';
         salvarHistorico();
@@ -110,7 +137,7 @@ function configurarNavegacao(){
 
     btn_comments.addEventListener('click', () => {
         abaAtual = 'comments';
-        tituloAtual = 'Comments';
+        tituloAtual = 'Comentários';
         atualizarAbasVisuais();
         input_search.value = '';
         salvarHistorico();
@@ -121,17 +148,17 @@ function configurarNavegacao(){
         if (evento.state) {
             abaAtual = evento.state.aba;
             input_search.value = evento.state.busca;
-            tituloAtual = evento.state.titulo || 'Users';
+            tituloAtual = evento.state.titulo || 'Usuários';
+            usuarioSelecionadoId = evento.state.postId || null
+            abaPerfilAtual = evento.state.abaPerfil || 'posts'
             atualizarAbasVisuais();
-            post_modal.classList.add('hidden');
             render();
         }
     });
 
     const temaSalvo = localStorage.getItem('tema');
-    // verifica em qual tema o usuario tinha deixado
 
-    if (temaSalvo == 'light'){
+    if (temaSalvo == 'light') {
         document.body.classList.add('light-mode');
         themeIcon.textContent = 'dark_mode';
     }
@@ -141,49 +168,39 @@ function configurarNavegacao(){
 
         const modoClaro = document.body.classList.contains('light-mode');
 
-        if(modoClaro){
+        if (modoClaro) {
             themeIcon.textContent = 'dark_mode';
             localStorage.setItem('tema', 'light');
-        }
-        else{
+        } else {
             themeIcon.textContent = 'light_mode';
             localStorage.setItem('tema', 'dark');
         }
     });
 
     input_search.addEventListener('input', () => {
-        if (abaAtual === 'users') tituloAtual = 'Users';
+        if (abaAtual === 'users') tituloAtual = 'Usuários';
         if (abaAtual === 'posts') tituloAtual = 'Posts';
-        if (abaAtual === 'comments') tituloAtual = 'Comments';
+        if (abaAtual === 'comments') tituloAtual = 'Comentários';
 
         history.replaceState({
             aba: abaAtual,
             busca: input_search.value,
-            titulo: tituloAtual
+            titulo: tituloAtual,
+            userId: usuarioSelecionadoId,
+            postId:postSelecionadoId,
+            abaPerfil: abaPerfilAtual
         }, '');
         render();
-    });
-
-    btn_close_modal.addEventListener('click', () => {
-        post_modal.classList.add('hidden');
-    });
-
-    post_modal.addEventListener('click', (evento) => {
-        if (evento.target === post_modal){
-            post_modal.classList.add('hidden');
-        }
     });
 }
 
 async function getData(endpoint) {
     const cache = localStorage.getItem(endpoint);
-    if (cache){
+    if (cache) {
         return JSON.parse(cache);
-        // esse if verifica se tem algo salvo e ja retorna
     }
     try {
         const resposta = await fetch(`${BASE_URL}/${endpoint}`);
-        // aqui mudamos o endpoint do url
 
         if (!resposta.ok) {
             throw new Error('Erro de HTTP' + resposta.status);
@@ -199,108 +216,34 @@ async function getData(endpoint) {
     }
 }
 
-function abrirModalPost(post){
-    modal_content.innerHTML = '';
-
-    const comentariosDoPost = todos_comments.filter(c => c.postId === post.id);
-
-    const postDiv = document.createElement('div');
-    postDiv.classList.add('thread-main-post');
-
-    const authorRow = document.createElement('div');
-    authorRow.classList.add('thread-author-row');
-
-    const avatar = document.createElement('img');
-    avatar.classList.add('user-avatar');
-    avatar.src = `https://api.dicebear.com/9.x/avataaars/svg?seed=${post.userId}`;
-
-    const authorInfo = document.createElement('div');
-    authorInfo.classList.add('thread-author-info');
-
-    const authorName = document.createElement('span');
-    authorName.classList.add('thread-author-name');
-    authorName.textContent = post.nome_autor || post.username_autor;
-
-    const authorHandle = document.createElement('span');
-    authorHandle.classList.add('thread-author-handle');
-    authorHandle.textContent = `@${post.username_autor} - ${post.email_autor}`;
-
-    authorInfo.append(authorName, authorHandle);
-    authorRow.append(avatar, authorInfo);
-
-    const titulo = document.createElement('h3');
-    titulo.classList.add('thread-post-title');
-    titulo.textContent = post.title;
-
-    const corpo = document.createElement('p');
-    corpo.classList.add('thread-post-body');
-    corpo.textContent = post.body;
-
-    postDiv.append(authorRow, titulo, corpo);
-
-    
-    const commentsList = document.createElement('div');
-    commentsList.classList.add('thread-comments-list');
-
-    comentariosDoPost.forEach(comment => {
-        const item = document.createElement('div');
-        item.classList.add('thread-comment');
-
-        const cAvatar = document.createElement('img');
-        cAvatar.classList.add('thread-comment-avatar');
-        cAvatar.src = `https://api.dicebear.com/9.x/identicon/svg?seed=${comment.email}`;
-
-        const cContent = document.createElement('div');
-        cContent.classList.add('thread-comment-content');
-
-        const cEmail = document.createElement('span');
-        cEmail.classList.add('thread-comment-email');
-        cEmail.textContent = comment.email;
-
-        const cTitle = document.createElement('span');
-        cTitle.classList.add('thread-comment-title');
-        cTitle.textContent = comment.name;
-
-        const cBody = document.createElement('p');
-        cBody.classList.add('thread-comment-body');
-        cBody.textContent = comment.body;
-
-        cContent.append(cEmail, cTitle, cBody);
-        item.append(cAvatar, cContent);
-        commentsList.appendChild(item);
-    });
-
-    modal_content.append(postDiv, commentsList);
-    post_modal.classList.remove('hidden');
-}
-
 function render() {
     page_title.textContent = tituloAtual;
     grid_container.innerHTML = '';
 
     const texto_busca = input_search.value.toLowerCase().trim();
 
-    if(abaAtual === 'posts'){
+    if (abaAtual === 'posts') {
+        grid_container.classList.remove('users-mode', 'comments-mode', 'detail-mode');
+        grid_container.classList.add('feed-mode');  
 
         const posts_filtrados = todos_posts
             .map(post => {
                 const autor = todos_users.filter(user => user.id === post.userId)[0];
-
                 const comments_post = todos_comments.filter(comment => comment.postId === post.id);
-
                 const total_comments = comments_post.reduce((acc) => acc + 1, 0);
 
-                return{
+                return {
                     ...post,
+                    autor_obj: autor || null,
                     email_autor: autor ? autor.email : 'Desconhecido',
                     username_autor: autor ? autor.username : '',
                     total_comments: total_comments,
-                    nome_autor: autor ? autor.name: ''
+                    nome_autor: autor ? autor.name : '',
+                    primeiro_comentario: comments_post[0] || null
                 };
             })
-
             .filter(post => {
-                return(
+                return (
                     post.email_autor.toLowerCase().includes(texto_busca) ||
                     post.username_autor.toLowerCase().includes(texto_busca) ||
                     post.title.toLowerCase().includes(texto_busca) ||
@@ -308,22 +251,18 @@ function render() {
                     String(post.id) === texto_busca
                 );
             });
-        
-        posts_filtrados.forEach( post => {
-            const card = document.createElement('div');
-            card.classList.add("card");
 
-            card.addEventListener('click', () => {
-                abrirModalPost(post);
-            });
+        posts_filtrados.forEach(post => {
+            const card = document.createElement('div');
+            card.classList.add('card');
 
             const h4 = document.createElement('h4');
-            h4.classList.add("card-title");
+            h4.classList.add('card-title');
             h4.textContent = post.title;
-            
+
             const p_autor = document.createElement('p');
-            p_autor.classList.add("card-subtitle");
-            p_autor.textContent = post.username_autor + " | " + post.email_autor;
+            p_autor.classList.add('card-subtitle');
+            p_autor.textContent = post.username_autor + ' | ' + post.email_autor;
 
             p_autor.addEventListener('click', (evento) => {
                 evento.preventDefault();
@@ -338,30 +277,22 @@ function render() {
 
                 render();
             });
-            
+
             const p_body = document.createElement('p');
-            p_body.classList.add("card-text");
+            p_body.classList.add('card-text');
 
             if (post.body.length > 120) {
-                p_body.textContent = post.body.slice(0, 120) + "...";
+                p_body.textContent = post.body.slice(0, 120) + '...';
             } else {
                 p_body.textContent = post.body;
             }
-            
-            const comentarios = document.createElement('a');
-            comentarios.href = "#";
-            comentarios.textContent = post.total_comments + " Comentarios";
 
-            comentarios.addEventListener('click', (evento) => {
-                evento.preventDefault();
-                evento.stopPropagation();
-                abrirModalPost(post);
-            });
+            const comentarios = document.createElement('a');
+            comentarios.href = '#';
+            comentarios.textContent = post.total_comments + ' Comentarios';
 
             card.append(h4, p_autor, p_body, comentarios);
-
             grid_container.appendChild(card);
-
         });
 
         if (posts_filtrados.length === 0) {
@@ -369,122 +300,104 @@ function render() {
         }
 
         contador.textContent = `${posts_filtrados.length} posts carregados`;
-
     }
 
 
-    if(abaAtual === 'users'){
-
+    if (abaAtual === 'users') {
         grid_container.classList.add('users-mode');
-        grid_container.classList.remove('feed-mode');
 
         const users_filtrados = todos_users
             .map(user => {
-
                 const user_post = todos_posts.filter(post => post.userId === user.id);
-
                 const total_posts = user_post.reduce((acc) => acc + 1, 0);
 
-                return{
+                return {
                     ...user,
                     total_posts: total_posts
                 };
             })
-
             .filter(user => {
-                return(
+                return (
                     user.name.toLowerCase().includes(texto_busca) ||
                     user.email.toLowerCase().includes(texto_busca) ||
                     String(user.id) === texto_busca ||
-                    user.username.toLowerCase().includes(texto_busca) 
+                    user.username.toLowerCase().includes(texto_busca)
                 );
             });
-        
+
         users_filtrados.forEach(user => {
-    const card = document.createElement('div');
-    card.classList.add('card');
+            const card = document.createElement('div');
+            card.classList.add('card');
 
-    // Banner superior com gradiente
-    const banner = document.createElement('div');
-    banner.classList.add('user-banner');
+            const banner = document.createElement('div');
+            banner.classList.add('user-banner', getClasseCor(user.id));
 
-    // Cabeçalho com Avatar + Nome + @Username
-    const header = document.createElement('div');
-    header.classList.add('user-header');
+            const header = document.createElement('div');
+            header.classList.add('user-header');
 
-    // Avatar com a inicial do nome (ou <img> se preferir manter o Dicebear)
-    const avatar = document.createElement('div');
-    avatar.classList.add('user-avatar');
-    avatar.textContent = user.name.charAt(0).toUpperCase();
+            const avatar = document.createElement('div');
+            avatar.classList.add('user-avatar', getClasseCor(user.id));
+            avatar.textContent = user.name.charAt(0).toUpperCase();
 
-    const h4 = document.createElement('h4');
-    h4.classList.add('card-title');
-    h4.textContent = user.name;
+            const h4 = document.createElement('h4');
+            h4.classList.add('card-title');
+            h4.textContent = user.name;
 
-    const subtitle = document.createElement('p');
-    subtitle.classList.add('card-subtitle');
-    subtitle.textContent = `@${user.username}`;
+            const subtitle = document.createElement('p');
+            subtitle.classList.add('card-subtitle');
+            subtitle.textContent = `@${user.username}`;
 
-    header.append(avatar, h4, subtitle);
+            header.append(avatar, h4, subtitle);
 
-    // Informações (Cidade, Email, Site)
-    const p_cidade = document.createElement('p');
-    p_cidade.classList.add('card-text');
-    p_cidade.textContent = user.address.city;
+            const p_cidade = document.createElement('p');
+            p_cidade.classList.add('card-text');
+            p_cidade.textContent = user.address.city;
 
-    const p_email = document.createElement('p');
-    p_email.classList.add('card-text');
-    p_email.textContent = user.email;
+            const p_email = document.createElement('p');
+            p_email.classList.add('card-text');
+            p_email.textContent = user.email;
 
-    const link_site = document.createElement('a');
-    link_site.classList.add('card-website');
-    link_site.href = `https://${user.website}`;
-    link_site.target = '_blank';
-    link_site.textContent = user.website;
+            const link_site = document.createElement('a');
+            link_site.classList.add('card-website');
+            link_site.href = `https://${user.website}`;
+            link_site.target = '_blank';
+            link_site.textContent = user.website;
 
-    // Botão do rodapé
-    const link_posts = document.createElement('a');
-    link_posts.href = '#';
-    link_posts.classList.add('card-footer-link');
-    link_posts.textContent = `${user.total_posts} posts publicados`;
+            const link_posts = document.createElement('a');
+            link_posts.href = '#';
+            link_posts.classList.add('card-footer-link');
+            link_posts.textContent = `${user.total_posts} posts publicados`;
 
-    link_posts.addEventListener('click', (evento) => {
-        evento.preventDefault();
+            link_posts.addEventListener('click', (evento) => {
+                evento.preventDefault();
 
-        input_search.value = user.username;
-        tituloAtual = `Posts de ${user.username}`;
+                input_search.value = user.username;
+                tituloAtual = `Posts de ${user.username}`;
 
-        abaAtual = 'posts';
-        atualizarAbasVisuais();
-        salvarHistorico();
+                abaAtual = 'posts';
+                atualizarAbasVisuais();
+                salvarHistorico();
 
-        render();
-    });
+                render();
+            });
 
-    card.append(banner, header, p_cidade, p_email, link_site, link_posts);
-    grid_container.appendChild(card);
-});
-
-if (users_filtrados.length === 0) {
-    mostrarMensagemVazia('Nenhum usuário encontrado.');
-}
-
-contador.textContent = `${users_filtrados.length} usuários carregados`;
+            card.append(banner, header, p_cidade, p_email, link_site, link_posts);
+            grid_container.appendChild(card);
+        });
 
         if (users_filtrados.length === 0) {
             mostrarMensagemVazia('Nenhum usuário encontrado.');
         }
 
-        contador.textContent = `${users_filtrados.length} users carregados`;
-        
+        contador.textContent = `${users_filtrados.length} usuários carregados`;
     }
 
 
-    if(abaAtual === 'comments'){
+    if (abaAtual === 'comments') {
+        grid_container.classList.remove('users-mode');
 
         const comments_filtrados = todos_comments
             .map(comment => {
-
                 const post_comment = todos_posts.filter(post => post.id === comment.postId)[0];
                 const autor = post_comment ? todos_users.filter(u => u.id === post_comment.userId)[0] : null;
 
@@ -498,22 +411,17 @@ contador.textContent = `${users_filtrados.length} usuários carregados`;
                     } : null
                 };
             })
-
             .filter(comment => {
-                return(
+                return (
                     comment.name.toLowerCase().includes(texto_busca) ||
                     comment.email.toLowerCase().includes(texto_busca) ||
                     (comment.post && String(comment.post.id) === texto_busca)
                 );
             });
-        
-        comments_filtrados.forEach( comment => {
-            const card = document.createElement('div');
-            card.classList.add("card");
 
-            card.addEventListener('click', () => {
-                if (comment.post) abrirModalPost(comment.post);
-            });
+        comments_filtrados.forEach(comment => {
+            const card = document.createElement('div');
+            card.classList.add('card');
 
             const h4 = document.createElement('h4');
             h4.classList.add('card-title');
@@ -526,47 +434,35 @@ contador.textContent = `${users_filtrados.length} usuários carregados`;
             const p_body = document.createElement('p');
             p_body.classList.add('card-text');
 
-            if (comment.body.length > 150){
-                p_body.textContent = comment.body.slice(0, 170) + "...";
-            }else{
+            if (comment.body.length > 150) {
+                p_body.textContent = comment.body.slice(0, 170) + '...';
+            } else {
                 p_body.textContent = comment.body;
             }
 
             const link_post = document.createElement('a');
             link_post.href = '#';
             link_post.classList.add('card-footer-link');
-            adicionarComIcone(link_post, 'article', `Ver Post`);
-
-            link_post.addEventListener('click', (evento) => {
-                evento.preventDefault(); 
-                evento.stopPropagation();
-
-                if (comment.post) abrirModalPost(comment.post);
-            });
+            adicionarComIcone(link_post, 'article', 'Ver Post');
 
             card.append(h4, p_email, p_body, link_post);
-
             grid_container.appendChild(card);
-
         });
 
         if (comments_filtrados.length === 0) {
             mostrarMensagemVazia('Nenhum comentário encontrado.');
         }
 
-        contador.textContent = `${comments_filtrados.length} comentarios carregados`;
-        
+        contador.textContent = `${comments_filtrados.length} comentários carregados`;
     }
-
 }
 
 
 async function iniciar() {
-    // aqui define o endpoint do url
     todos_users = await getData('users');
     todos_posts = await getData('posts');
     todos_comments = await getData('comments');
-    
+
     configurarNavegacao();
 
     history.replaceState({
