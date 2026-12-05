@@ -1,106 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
 :root {
-    /* 1. PALETA BASE */
-    --void-purple: #100D1C;
-    --deep-indigo: #241C3A;
-    --royal-purple: #71539D;
-    --soft-lavender: #A995D0;
-    --pale-lavender: #efe8f9;
-    --muted-slate: #454056;
-    --pure-white: #ffffff;
+    /* 1. COR DE CADA USUÁRIO (uma cor sólida por usuário, usada em avatar, faixa e balões) */
+    --uc-0: #8B7BFF;
+    --uc-1: #F472B6;
+    --uc-2: #2DD4BF;
+    --uc-3: #FB923C;
+    --uc-4: #60A5FA;
+    --uc-5: #A3E635;
+    --uc-6: #FB7185;
+    --uc-7: #FACC15;
+    --uc-8: #C084FC;
+    --uc-9: #34D399;
 
-    /* 2. DERIVADAS E GRADIENTES */
-    --sidebar-gradient: linear-gradient(
-        190deg,
-        #1f1638 0%,
-        #100D1C 100%
-    );
-
+    /* 2. TEMA ESCURO (PADRÃO) */
+    --bg-page: #14122B;
     --bg-glow: radial-gradient(
-        circle at 92% 8%,
-        rgba(20, 78, 86, 0.42) 0%,
-        rgba(16, 13, 28, 0) 48%
+        circle at 92% 0%,
+        rgba(109, 93, 252, 0.20) 0%,
+        rgba(20, 18, 43, 0) 50%
     );
+    --bg-sidebar: #181633;
 
-    --grad-card-1: linear-gradient(90deg, #818cf8 0%, #38bdf8 100%);
-    --grad-card-2: linear-gradient(90deg, #f472b6 0%, #a78bfa 100%);
-    --grad-card-3: linear-gradient(90deg, #34d399 0%, #22d3ee 100%);
-    --grad-card-4: linear-gradient(90deg, #fbbf24 0%, #f472b6 100%);
-    --grad-card-5: linear-gradient(90deg, #60a5fa 0%, #a78bfa 100%);
-    --grad-card-6: linear-gradient(90deg, #22d3ee 0%, #34d399 100%);
-    --grad-card-7: linear-gradient(90deg, #fb7185 0%, #fb923c 100%);
-    --grad-card-8: linear-gradient(90deg, #a3e635 0%, #2dd4bf 100%);
-    --grad-card-9: linear-gradient(90deg, #c084fc 0%, #f472b6 100%);
-    --grad-card-10: linear-gradient(90deg, #2dd4bf 0%, #60a5fa 100%);
+    --bg-surface: #1E1B3D;
+    --bg-surface-hover: #2A2656;
+    --bg-surface-elevated: #272350;
 
-    --accent-soft: rgba(113, 83, 157, 0.18);
-    --border-subtle: rgba(169, 149, 208, 0.13);
-    --border-strong: rgba(169, 149, 208, 0.40);
-    --active-glow: 0 3px 12px rgba(113, 83, 157, 0.24);
-    --modal-backdrop: rgba(10, 7, 20, 0.84);
+    --search-bg: #1E1B3D;
+    --search-border: rgba(255, 255, 255, 0.10);
 
-    /* 3. TOKENS SEMÂNTICOS - DARK MODE */
-    --bg-page: var(--void-purple);
-    --bg-sidebar: var(--sidebar-gradient);
+    --primary: #6D5DFC;
+    --primary-hover: #7F70FF;
+    --highlight: #B0A4FF;
 
-    --bg-surface: #1D182C;
-    --bg-surface-hover: #2C2540;
-    --bg-surface-elevated: #272039;
+    --text-main: #EEEBFF;
+    --text-muted: #AEAAD6;
+    --text-avatar: #14122B;
+    --text-on-primary: #FFFFFF;
 
-    --search-bg: rgba(255, 255, 255, 0.06);
-    --search-bg-focus: rgba(255, 255, 255, 0.09);
-    --search-border: rgba(255, 255, 255, 0.08);
-
-    --primary: var(--royal-purple);
-    --primary-hover: #8B70B5;
-    --highlight: #38bdf8;
-
-    --text-main: var(--pale-lavender);
-    --text-muted: #A69ABF;
-    --text-disabled: #706780;
-    --text-avatar: var(--void-purple);
-    --text-on-primary: var(--pure-white);
-
-    --border-color: var(--border-subtle);
-    --border-active: var(--border-strong);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-active: rgba(176, 164, 255, 0.55);
+    --active-glow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --radius-card: 24px;
 }
 
-/* 4. LIGHT MODE */
+/* 3. TEMA CLARO (ALTERNATIVO) */
 body.light-mode {
-    --bg-page: #f6efff;
-    --bg-sidebar: linear-gradient(
-        180deg,
-        #e9daffd6 0%,
-        #ebe2f6b2 100%
-    );
-
+    --bg-page: #F6F5FF;
     --bg-glow: radial-gradient(
-        circle at 92% 8%,
-        rgba(56, 189, 248, 0.14) 0%,
-        rgba(245, 242, 249, 0) 48%
+        circle at 92% 0%,
+        rgba(109, 93, 252, 0.12) 0%,
+        rgba(246, 245, 255, 0) 50%
     );
+    --bg-sidebar: #FFFFFF;
 
-    --bg-surface: #e7c6ff6f;
-    --bg-surface-hover: #F0ECF6;
-    --bg-surface-elevated: rgb(226, 205, 253);
+    --bg-surface: #FFFFFF;
+    --bg-surface-hover: #F1EFFF;
+    --bg-surface-elevated: #EFECFF;
 
-    --search-bg: var(--bg-surface);
-    --search-bg-focus: var(--bg-surface);
-    --search-border: var(--border-color);
+    --search-bg: #FFFFFF;
+    --search-border: rgba(30, 27, 58, 0.12);
 
-    --primary: #71539D;
-    --primary-hover: #5C417F;
-    --highlight: #0284c7;
+    --primary: #6D5DFC;
+    --primary-hover: #5B4BE8;
+    --highlight: #4A3FD1;
 
-    --text-main: #3e218f;
-    --text-muted: #635181;
-    --text-disabled: #92889F;
+    --text-main: #1E1B3A;
+    --text-muted: #524F73;
 
-    --border-color: rgba(36, 28, 58, 0.11);
-    --border-active: rgba(113, 83, 157, 0.40);
-
-    --accent-soft: rgba(113, 83, 157, 0.10);
-    --active-glow: 0 3px 12px rgba(113, 83, 157, 0.13);
-    --modal-backdrop: rgba(25, 20, 40, 0.45);
+    --border-color: rgba(30, 27, 58, 0.09);
+    --border-active: rgba(109, 93, 252, 0.50);
+    --active-glow: 0 10px 28px rgba(30, 27, 58, 0.12);
 }
 
 * {
@@ -111,13 +81,24 @@ body.light-mode {
 
 body {
     display: flex;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     background-color: var(--bg-page);
     background-image: var(--bg-glow);
     color: var(--text-main);
     width: 100dvw;
     height: 100dvh;
     overflow: hidden;
+}
+
+/* Foco visível para navegação por teclado */
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--highlight);
+    outline-offset: 2px;
+}
+
+.hidden {
+    display: none !important;
 }
 
 .main-content {
@@ -127,6 +108,40 @@ body {
     min-width: 0;
     height: 100vh;
     overflow-y: auto;
+}
+
+/* ================= COR POR USUÁRIO ================= */
+.avatar-color-0 { background: var(--uc-0); }
+.avatar-color-1 { background: var(--uc-1); }
+.avatar-color-2 { background: var(--uc-2); }
+.avatar-color-3 { background: var(--uc-3); }
+.avatar-color-4 { background: var(--uc-4); }
+.avatar-color-5 { background: var(--uc-5); }
+.avatar-color-6 { background: var(--uc-6); }
+.avatar-color-7 { background: var(--uc-7); }
+.avatar-color-8 { background: var(--uc-8); }
+.avatar-color-9 { background: var(--uc-9); }
+
+/* O contêiner herda a cor do avatar que ele contém (--uc) */
+.card:has(.avatar-color-0), .comment-card:has(.avatar-color-0), .thread-reply-row:has(.avatar-color-0), .detail-card-box:has(.user-detail-avatar.avatar-color-0) { --uc: var(--uc-0); }
+.card:has(.avatar-color-1), .comment-card:has(.avatar-color-1), .thread-reply-row:has(.avatar-color-1), .detail-card-box:has(.user-detail-avatar.avatar-color-1) { --uc: var(--uc-1); }
+.card:has(.avatar-color-2), .comment-card:has(.avatar-color-2), .thread-reply-row:has(.avatar-color-2), .detail-card-box:has(.user-detail-avatar.avatar-color-2) { --uc: var(--uc-2); }
+.card:has(.avatar-color-3), .comment-card:has(.avatar-color-3), .thread-reply-row:has(.avatar-color-3), .detail-card-box:has(.user-detail-avatar.avatar-color-3) { --uc: var(--uc-3); }
+.card:has(.avatar-color-4), .comment-card:has(.avatar-color-4), .thread-reply-row:has(.avatar-color-4), .detail-card-box:has(.user-detail-avatar.avatar-color-4) { --uc: var(--uc-4); }
+.card:has(.avatar-color-5), .comment-card:has(.avatar-color-5), .thread-reply-row:has(.avatar-color-5), .detail-card-box:has(.user-detail-avatar.avatar-color-5) { --uc: var(--uc-5); }
+.card:has(.avatar-color-6), .comment-card:has(.avatar-color-6), .thread-reply-row:has(.avatar-color-6), .detail-card-box:has(.user-detail-avatar.avatar-color-6) { --uc: var(--uc-6); }
+.card:has(.avatar-color-7), .comment-card:has(.avatar-color-7), .thread-reply-row:has(.avatar-color-7), .detail-card-box:has(.user-detail-avatar.avatar-color-7) { --uc: var(--uc-7); }
+.card:has(.avatar-color-8), .comment-card:has(.avatar-color-8), .thread-reply-row:has(.avatar-color-8), .detail-card-box:has(.user-detail-avatar.avatar-color-8) { --uc: var(--uc-8); }
+.card:has(.avatar-color-9), .comment-card:has(.avatar-color-9), .thread-reply-row:has(.avatar-color-9), .detail-card-box:has(.user-detail-avatar.avatar-color-9) { --uc: var(--uc-9); }
+
+.avatar-circle {
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: var(--text-avatar);
+    flex-shrink: 0;
 }
 
 /* ================= CABEÇALHO DA TELA (TITLE + BUSCA) ================= */
@@ -146,14 +161,14 @@ body {
 
 .main-content nav .title h1 {
     font-size: 2rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--text-main);
-    letter-spacing: -0.5px;
+    letter-spacing: -0.6px;
 }
 
 .contador {
     font-size: 0.92rem;
-    font-weight: 400;
+    font-weight: 500;
     color: var(--text-muted);
 }
 
@@ -168,12 +183,12 @@ body {
     padding: 12px 20px;
     width: 100%;
     max-width: 340px;
-    transition: border-color 0.2s, background-color 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .main-content nav .search-container:focus-within {
     border-color: var(--border-active);
-    background-color: var(--search-bg-focus);
+    box-shadow: 0 0 0 4px rgba(109, 93, 252, 0.22);
 }
 
 .main-content nav .search-container .material-symbols-outlined {
@@ -188,35 +203,34 @@ body {
     color: var(--text-main);
     font-family: inherit;
     font-size: 0.92rem;
-    font-weight: 400;
+    font-weight: 500;
     width: 100%;
 }
 
 .main-content nav .search-container input::placeholder {
     color: var(--text-muted);
-    opacity: 0.85;
+    opacity: 1;
 }
 
-/* ================= NOVO MENU LATERAL ================= */
+/* ================= MENU LATERAL ================= */
 aside {
     background: var(--bg-sidebar);
     width: 240px;
     height: 100vh;
     display: flex;
     flex-direction: column;
-    padding: 28px 20px;
+    padding: 28px 18px;
     border-right: 1px solid var(--border-color);
     flex-shrink: 0;
 }
 
 aside .title h1 {
-    font-family: 'Inter', sans-serif;
     font-size: 1.35rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--text-main);
     letter-spacing: -0.5px;
     margin-bottom: 32px;
-    padding-left: 12px;
+    padding-left: 14px;
 }
 
 aside .explorer-text {
@@ -226,7 +240,7 @@ aside .explorer-text {
 .aside-nav {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
 }
 
 aside .material-symbols-outlined {
@@ -237,16 +251,17 @@ aside .material-symbols-outlined {
     background: transparent;
     border: none;
     color: var(--text-muted);
-    font-family: 'Inter', sans-serif;
-    font-size: 1rem;
-    font-weight: 500;
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 600;
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 12px 16px;
+    min-height: 48px;
+    padding: 0 16px;
     border-radius: 999px;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
     width: 100%;
     text-align: left;
 }
@@ -256,10 +271,11 @@ aside .material-symbols-outlined {
     color: var(--text-main);
 }
 
+/* Único item preenchido da interface: o item ativo do menu */
 .btn-aside.active {
-    background-color: var(--bg-surface-elevated);
-    color: var(--text-main);
-    font-weight: 600;
+    background-color: var(--primary);
+    color: var(--text-on-primary);
+    font-weight: 700;
 }
 
 .theme-btn {
@@ -278,7 +294,7 @@ aside .material-symbols-outlined {
 .grid-container.users-mode .card {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
-    border-radius: 16px;
+    border-radius: var(--radius-card);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -287,55 +303,41 @@ aside .material-symbols-outlined {
 }
 
 .grid-container.users-mode .card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     border-color: var(--border-active);
     box-shadow: var(--active-glow);
 }
 
-/* ================= BANNER E SEQUÊNCIA DE CORES ================= */
+/* Faixa fina na cor do usuário (substitui o banner grande) */
 .grid-container.users-mode .card .user-banner {
-    height: 76px;
+    height: 8px;
     width: 100%;
     flex-shrink: 0;
 }
 
-.avatar-color-0 { background: var(--grad-card-1); }
-.avatar-color-1 { background: var(--grad-card-2); }
-.avatar-color-2 { background: var(--grad-card-3); }
-.avatar-color-3 { background: var(--grad-card-4); }
-.avatar-color-4 { background: var(--grad-card-5); }
-.avatar-color-5 { background: var(--grad-card-6); }
-.avatar-color-6 { background: var(--grad-card-7); }
-.avatar-color-7 { background: var(--grad-card-8); }
-.avatar-color-8 { background: var(--grad-card-9); }
-.avatar-color-9 { background: var(--grad-card-10); }
-
-/* ================= CABEÇALHO E AVATAR ================= */
 .grid-container.users-mode .card .user-header {
-    padding: 0 22px;
+    padding: 22px 24px 0 24px;
     display: flex;
     flex-direction: column;
     margin-bottom: 16px;
 }
 
 .grid-container.users-mode .card .user-avatar {
-    width: 58px;
-    height: 58px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
-    border: 4px solid var(--bg-surface);
-    margin-top: -29px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-size: 1.2rem;
+    font-weight: 800;
     color: var(--text-avatar);
     object-fit: cover;
 }
 
 .grid-container.users-mode .card .card-title {
-    font-size: 1.12rem;
+    font-size: 1.1rem;
     font-weight: 700;
     color: var(--text-main);
     margin-bottom: 2px;
@@ -343,44 +345,42 @@ aside .material-symbols-outlined {
 
 .grid-container.users-mode .card .card-subtitle {
     font-size: 0.88rem;
-    font-weight: 400;
+    font-weight: 500;
     color: var(--text-muted);
 }
 
-/* ================= TEXTOS E LINKS DO CARD ================= */
 .grid-container.users-mode .card .card-text {
-    padding: 0 22px;
-    font-size: 0.88rem;
+    padding: 0 24px;
+    font-size: 0.9rem;
     color: var(--text-muted);
     margin-bottom: 6px;
     line-height: 1.4;
 }
 
 .grid-container.users-mode .card .card-website {
-    padding: 0 22px;
-    font-size: 0.88rem;
+    padding: 0 24px;
+    font-size: 0.9rem;
+    font-weight: 600;
     color: var(--highlight);
     text-decoration: none;
     margin-bottom: 20px;
     align-self: flex-start;
-    transition: opacity 0.2s;
 }
 
 .grid-container.users-mode .card .card-website:hover {
     text-decoration: underline;
-    opacity: 0.85;
 }
 
-/* ================= BOTÃO DO RODAPÉ ================= */
 .grid-container.users-mode .card .card-footer-link {
-    margin: auto 22px 0 22px;
-    padding: 10px 16px;
+    margin: auto 24px 0 24px;
+    min-height: 44px;
+    padding: 0 16px;
     background-color: var(--bg-surface-elevated);
     color: var(--text-main);
     text-decoration: none;
-    border-radius: 10px;
+    border-radius: 999px;
     font-size: 0.88rem;
-    font-weight: 600;
+    font-weight: 700;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -396,11 +396,11 @@ aside .material-symbols-outlined {
     grid-column: 1 / -1;
     text-align: center;
     color: var(--text-muted);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     font-size: 1.1rem;
     padding: 40px 20px;
 }
 
+/* ================= FEED DE POSTS ================= */
 .grid-container.feed-mode {
     display: flex;
     align-items: flex-start;
@@ -415,14 +415,14 @@ aside .material-symbols-outlined {
     flex-direction: column;
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
-    border-radius: 16px;
+    border-radius: var(--radius-card);
     overflow: hidden;
 }
 
 .feed-item {
     display: flex;
     gap: 14px;
-    padding: 20px 24px;
+    padding: 22px 26px;
     border-bottom: 1px solid var(--border-color);
     cursor: pointer;
     transition: background-color 0.2s ease;
@@ -489,7 +489,7 @@ aside .material-symbols-outlined {
 .feed-text {
     font-size: 0.92rem;
     color: var(--text-muted);
-    line-height: 1.5;
+    line-height: 1.55;
 }
 
 .feed-stats {
@@ -498,6 +498,7 @@ aside .material-symbols-outlined {
     gap: 6px;
     margin-top: 4px;
     font-size: 0.85rem;
+    font-weight: 500;
     color: var(--text-muted);
 }
 
@@ -505,13 +506,14 @@ aside .material-symbols-outlined {
     font-size: 17px;
 }
 
+/* ================= CARD LATERAL DE PERFIL (NO FEED) ================= */
 .feed-side-profile {
     width: 300px;
     flex-shrink: 0;
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 20px;
+    border-radius: var(--radius-card);
+    padding: 22px;
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -556,27 +558,30 @@ aside .material-symbols-outlined {
 
 .side-profile-details a {
     color: var(--highlight);
+    font-weight: 600;
     text-decoration: none;
 }
 
 .btn-gradient {
-    padding: 10px 16px;
+    min-height: 44px;
+    padding: 0 18px;
     border: none;
-    border-radius: 10px;
-    background: var(--grad-card-1);
-    color: var(--text-avatar);
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--text-on-primary);
     font-family: inherit;
     font-size: 0.88rem;
     font-weight: 700;
     cursor: pointer;
     text-align: center;
-    transition: opacity 0.2s;
+    transition: background-color 0.2s;
 }
 
 .btn-gradient:hover {
-    opacity: 0.9;
+    background: var(--primary-hover);
 }
 
+/* ================= COMENTÁRIOS ================= */
 .grid-container.comments-mode {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
@@ -588,19 +593,21 @@ aside .material-symbols-outlined {
 .comment-card {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 20px;
+    border-radius: var(--radius-card);
+    padding: 24px 22px 20px 22px;
     display: flex;
     flex-direction: column;
     gap: 10px;
     cursor: pointer;
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    /* faixa superior na cor do autor */
+    box-shadow: inset 0 5px 0 var(--uc, transparent);
+    transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .comment-card:hover {
     transform: translateY(-3px);
     border-color: var(--border-active);
-    box-shadow: var(--active-glow);
+    box-shadow: inset 0 5px 0 var(--uc, transparent), var(--active-glow);
 }
 
 .comment-card-header {
@@ -625,7 +632,7 @@ aside .material-symbols-outlined {
 
 .comment-card-meta strong {
     color: var(--text-main);
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .comment-card-title {
@@ -643,36 +650,33 @@ aside .material-symbols-outlined {
 .comment-card-body {
     font-size: 0.88rem;
     color: var(--text-muted);
-    line-height: 1.5;
+    line-height: 1.55;
 }
 
 .reply-pill {
     margin-top: auto;
     align-self: flex-start;
-    padding: 6px 12px;
-    border-radius: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
     background-color: var(--bg-surface-elevated);
-    border: 1px solid var(--border-color);
     color: var(--text-muted);
     font-size: 0.8rem;
+    font-weight: 500;
     text-decoration: none;
-    transition: border-color 0.2s, color 0.2s;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 .reply-pill strong {
     color: var(--highlight);
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .reply-pill:hover {
-    border-color: var(--border-active);
+    background-color: var(--bg-surface-hover);
     color: var(--text-main);
 }
 
-.hidden {
-    display: none !important;
-}
-
+/* ================= TELAS DE DETALHE (PERFIL E THREAD) ================= */
 .grid-container.detail-mode {
     display: flex;
     flex-direction: column;
@@ -687,16 +691,19 @@ aside .material-symbols-outlined {
     border: none;
     color: var(--text-main);
     font-family: inherit;
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
     margin-bottom: 20px;
     align-self: flex-start;
-    padding: 6px 0;
-    transition: color 0.2s;
+    min-height: 44px;
+    padding: 0 14px 0 8px;
+    border-radius: 999px;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 .btn-back-view:hover {
+    background-color: var(--bg-surface-hover);
     color: var(--highlight);
 }
 
@@ -705,38 +712,36 @@ aside .material-symbols-outlined {
     width: 100%;
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
-    border-radius: 18px;
+    border-radius: var(--radius-card);
     overflow: hidden;
 }
 
 .user-detail-banner {
-    height: 110px;
+    height: 10px;
     width: 100%;
 }
 
 .user-detail-body {
-    padding: 0 28px 28px 28px;
+    padding: 28px 30px 30px 30px;
 }
 
 .user-detail-avatar {
-    width: 76px;
-    height: 76px;
-    font-size: 1.7rem;
-    border: 5px solid var(--bg-surface);
-    margin-top: -38px;
-    margin-bottom: 12px;
+    width: 72px;
+    height: 72px;
+    font-size: 1.6rem;
+    margin-bottom: 14px;
 }
 
 .user-detail-name {
-    font-size: 1.4rem;
-    font-weight: 700;
+    font-size: 1.45rem;
+    font-weight: 800;
     color: var(--text-main);
 }
 
 .user-detail-handle {
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     color: var(--text-muted);
-    margin-bottom: 12px;
+    margin-bottom: 14px;
 }
 
 .user-detail-stats {
@@ -757,8 +762,8 @@ aside .material-symbols-outlined {
     gap: 10px 20px;
     padding: 16px 20px;
     background-color: var(--bg-surface-elevated);
-    border-radius: 12px;
-    margin-bottom: 22px;
+    border-radius: 18px;
+    margin-bottom: 24px;
     font-size: 0.88rem;
     color: var(--text-muted);
 }
@@ -771,37 +776,44 @@ aside .material-symbols-outlined {
 
 .user-detail-contacts .material-symbols-outlined {
     font-size: 18px;
-    color: var(--text-muted);
+    color: var(--highlight);
 }
 
 .user-detail-contacts a {
     color: var(--highlight);
+    font-weight: 600;
     text-decoration: none;
 }
 
+/* Abas em formato de pílula */
 .detail-tabs {
     display: flex;
-    gap: 24px;
-    border-bottom: 1px solid var(--border-color);
-    margin-bottom: 16px;
+    gap: 8px;
+    margin-bottom: 12px;
 }
 
 .detail-tab-btn {
     background: transparent;
     border: none;
-    border-bottom: 2px solid transparent;
-    padding: 10px 4px;
+    min-height: 40px;
+    padding: 0 18px;
+    border-radius: 999px;
     font-family: inherit;
-    font-size: 0.95rem;
-    font-weight: 600;
+    font-size: 0.92rem;
+    font-weight: 700;
     color: var(--text-muted);
     cursor: pointer;
-    transition: color 0.2s, border-color 0.2s;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.detail-tab-btn:hover {
+    background-color: var(--bg-surface-hover);
+    color: var(--text-main);
 }
 
 .detail-tab-btn.active {
+    background-color: var(--bg-surface-elevated);
     color: var(--text-main);
-    border-bottom-color: var(--highlight);
 }
 
 .detail-list-item {
@@ -837,21 +849,21 @@ aside .material-symbols-outlined {
 .detail-list-item p {
     font-size: 0.88rem;
     color: var(--text-muted);
-    line-height: 1.45;
+    line-height: 1.5;
 }
 
 .detail-list-link {
     font-size: 0.84rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--highlight);
     margin-top: 2px;
 }
 
-
+/* ================= THREAD ================= */
 .thread-box {
     max-width: 780px;
     width: 100%;
-    padding: 24px 28px;
+    padding: 28px 30px;
 }
 
 .thread-main-header {
@@ -863,17 +875,17 @@ aside .material-symbols-outlined {
 }
 
 .thread-main-title {
-    font-size: 1.3rem;
-    font-weight: 700;
+    font-size: 1.35rem;
+    font-weight: 800;
     color: var(--text-main);
     margin-bottom: 10px;
     line-height: 1.35;
 }
 
 .thread-main-body {
-    font-size: 0.96rem;
+    font-size: 0.98rem;
     color: var(--text-muted);
-    line-height: 1.6;
+    line-height: 1.65;
     padding-bottom: 18px;
     border-bottom: 1px solid var(--border-color);
 }
@@ -887,18 +899,19 @@ aside .material-symbols-outlined {
     font-size: 0.92rem;
     font-weight: 700;
     color: var(--text-muted);
-    margin: 16px 0 8px 0;
+    margin: 18px 0 12px 0;
 }
 
+/* Cada resposta vira um balão tingido pela cor do autor */
 .thread-reply-row {
     display: flex;
     gap: 12px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--border-color);
+    padding: 16px 18px;
+    margin-bottom: 10px;
+    border-radius: 20px;
+    background-color: color-mix(in srgb, var(--uc, transparent) 14%, transparent);
 }
 
 .thread-reply-row:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
+    margin-bottom: 0;
 }
-
